@@ -1,6 +1,6 @@
 # ShadowPhish 代码分析报告
 
-> 分析对象：`ShadowPhish - APT Awareness Toolkit` v1.0（Joas A Santos）
+> 分析对象：`ShadowPhish - APT Awareness Toolkit` v1.0
 > 本地仓库：`D:\卢宝辉-网络安全\钓鱼邮件\ShadowPhish`（origin: github.com/CyberSecurityUP/ShadowPhish）
 > 分析范围：main.py、backend（EN/PTBR 双份）、frontend、fake-recaptcha、i18n、docs
 > 代码规模：约 4600 行（后端单文件 1844 / 1858 行，占 80%）

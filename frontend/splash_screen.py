@@ -83,6 +83,6 @@ class ShadowPhishSplash(QSplashScreen):
         credit_font = QFont("Consolas", 9)
         painter.setFont(credit_font)
         painter.setPen(QColor(180, 180, 180, self.opacity))
-        painter.drawText(QRect(10, self.pixmap.height() - 35, 300, 20), Qt.AlignLeft, "Developed by Joas A Santos")
+        painter.drawText(QRect(10, self.pixmap.height() - 35, 300, 20), Qt.AlignLeft, "ShadowPhish - APT Awareness Toolkit")
 
         painter.drawText(QRect(self.pixmap.width() - 100, self.pixmap.height() - 35, 90, 20), Qt.AlignRight, "v1.0")

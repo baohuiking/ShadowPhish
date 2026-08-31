@@ -1,8 +1,7 @@
 
 # 🕵️‍♂️ ShadowPhish - APT Awareness Toolkit
 
-**Version:** 1.0  
-**Author:** Joas A Santos
+**Version:** 1.0
 
 > Visual simulator for cybersecurity awareness, phishing, and APT-based social engineering.
 
@@ -85,7 +84,6 @@ python main.py
 
 ## 🙏 Credits
 
-- Developed by [Joas A Santos](https://www.linkedin.com/in/joas-antonio-dos-santos/)
 - `.sites/` templates inspired and adapted from [Zphisher](https://github.com/htr-tech/zphisher)
 
 ---
@@ -100,8 +98,7 @@ python main.py
 
 # 🕵️‍♂️ ShadowPhish - APT Awareness Toolkit
 
-**Versão:** 1.0  
-**Autor:** Joas A Santos
+**Versão:** 1.0
 
 > Simulador visual para conscientização sobre APTs, phishing, engenharia social e ameaças cibernéticas.
 
@@ -185,7 +182,6 @@ python main.py
 
 ## 🙏 Créditos
 
-- Desenvolvido por [Joas A Santos](https://www.linkedin.com/in/joas-antonio-dos-santos/)
 - Templates `.sites/` extraídos e adaptados do excelente projeto [Zphisher](https://github.com/htr-tech/zphisher)
 
 ---
