@@ -17,6 +17,8 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 from frontend.splash_screen import ShadowPhishSplash
+from frontend.theme import apply_dark_theme
+from frontend.diagnostics import startup_guard
 from PySide2.QtCore import QTimer
 
 
@@ -55,7 +57,6 @@ class DarkThemeApp(QMainWindow):
         self.tabs.addTab(self.c2_tab, "C2 Simulado")
         self.tabs.addTab(self.gsm_tab, "Smishing e Vishing")
         self.tabs.addTab(self.apt_tab, "Templates APT")
-        self.tabs.addTab(self.htmlsm_tab, "HTML Smuggling")
         self.tabs.addTab(self.ransomware_tab, "Simulador de Ransomware")
         self.tabs.addTab(self.decryptor_tab, "Descriptografar Ransomware")
         self.tabs.addTab(self.qrcode_tab, "Phishing via QR Code")
@@ -506,21 +507,9 @@ class DarkThemeApp(QMainWindow):
         self.qrcode_tab.setLayout(qr_layout)
 
     def set_dark_theme(self):
-        palette = QPalette()
-        palette.setColor(QPalette.Window, QColor(30, 30, 30))
-        palette.setColor(QPalette.WindowText, Qt.white)
-        palette.setColor(QPalette.Base, QColor(25, 25, 25))
-        palette.setColor(QPalette.AlternateBase, QColor(53, 53, 53))
-        palette.setColor(QPalette.ToolTipBase, Qt.white)
-        palette.setColor(QPalette.ToolTipText, Qt.white)
-        palette.setColor(QPalette.Text, Qt.white)
-        palette.setColor(QPalette.Button, QColor(45, 45, 45))
-        palette.setColor(QPalette.ButtonText, Qt.white)
-        palette.setColor(QPalette.BrightText, Qt.red)
-        palette.setColor(QPalette.Link, QColor(42, 130, 218))
-        palette.setColor(QPalette.Highlight, QColor(42, 130, 218))
-        palette.setColor(QPalette.HighlightedText, Qt.black)
-        self.setPalette(palette)
+        # Apenas definir a QPalette não surte efeito na maioria dos widgets
+        # com o estilo padrão do Windows: é necessário usar Fusion + QSS.
+        apply_dark_theme(QApplication.instance())
 
     # Placeholders para os botões — você insere os códigos quando quiser
     def generate_pdf(self):
@@ -1843,7 +1832,10 @@ async def generate_cloned_voice(text, voice="en-US-GuyNeural", output_file="outp
     return output_file
 
 if __name__ == "__main__":
+    startup_guard()
+
     app = QApplication(sys.argv)
+    apply_dark_theme(app)
 
     splash = ShadowPhishSplash()
     splash.show()

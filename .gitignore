@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.pyc
+
+logs/
+outputs/
+payloads/
+sim_ransomware/
+deepfake_output.mp4
+badphish.pdf
+macro_payload.vba
+payload_obfuscated.ps1
+
+.sites/
+.vscode/
+.idea/
+.workbuddy/

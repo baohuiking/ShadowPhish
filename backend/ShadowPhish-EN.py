@@ -18,6 +18,8 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
 from frontend.splash_screen import ShadowPhishSplash
+from frontend.theme import apply_dark_theme
+from frontend.diagnostics import startup_guard
 
 
 
@@ -502,21 +504,9 @@ class DarkThemeApp(QMainWindow):
 
 
     def set_dark_theme(self):
-        palette = QPalette()
-        palette.setColor(QPalette.Window, QColor(30, 30, 30))
-        palette.setColor(QPalette.WindowText, Qt.white)
-        palette.setColor(QPalette.Base, QColor(25, 25, 25))
-        palette.setColor(QPalette.AlternateBase, QColor(53, 53, 53))
-        palette.setColor(QPalette.ToolTipBase, Qt.white)
-        palette.setColor(QPalette.ToolTipText, Qt.white)
-        palette.setColor(QPalette.Text, Qt.white)
-        palette.setColor(QPalette.Button, QColor(45, 45, 45))
-        palette.setColor(QPalette.ButtonText, Qt.white)
-        palette.setColor(QPalette.BrightText, Qt.red)
-        palette.setColor(QPalette.Link, QColor(42, 130, 218))
-        palette.setColor(QPalette.Highlight, QColor(42, 130, 218))
-        palette.setColor(QPalette.HighlightedText, Qt.black)
-        self.setPalette(palette)
+        # 仅设置 QPalette 在 Windows 默认样式下对多数控件无效，
+        # 必须切到 Fusion 并叠加 QSS，深色才会真正生效。
+        apply_dark_theme(QApplication.instance())
 
      # Placeholders for the buttons — insert your code here when needed
     def generate_pdf(self):
@@ -1829,7 +1819,10 @@ async def generate_cloned_voice(text, voice="en-US-GuyNeural", output_file="outp
     return output_file
 
 if __name__ == "__main__":
+    startup_guard()
+
     app = QApplication(sys.argv)
+    apply_dark_theme(app)
 
     splash = ShadowPhishSplash()
     splash.show()
